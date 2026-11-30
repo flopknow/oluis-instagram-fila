@@ -43,11 +43,19 @@ jobs:
           IG_TOKEN_PT: ${{ secrets.IG_TOKEN_PT }}
           RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
         run: python scripts/publicar_fila.py
+      - name: Responder comentários com palavra-chave
+        if: github.event.inputs.modo != 'verificar'
+        id: comentarios
+        continue-on-error: true
+        env:
+          IG_SYSTEM_TOKEN: ${{ secrets.IG_SYSTEM_TOKEN }}
+        run: python scripts/responder_comentarios.py
       - name: Salvar o que mudou na fila
         if: github.event.inputs.modo != 'verificar'
         run: |
           git config user.name "robo-publicador"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fila publicados estado_comentarios.json leads_comentarios.md || true
           git add -A fila publicados
           if ! git diff --cached --quiet; then
             git commit -m "Robô: atualiza fila"
