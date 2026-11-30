@@ -1,60 +1,66 @@
 {
   "modo": "teste",
   "palavras": [
+    "GANCHOS",
+    "GANCHO",
     "QUERO",
-    "EDITAR",
-    "WANT",
-    "EDIT"
+    "HOOKS",
+    "WANT"
   ],
   "dias": 7,
+  "link": {
+    "br": "",
+    "us": "",
+    "pt": ""
+  },
   "resposta_publica": {
     "br": [
-      "{usuario} te chamo no direct, me dá um minutinho",
-      "opa {usuario}, me manda um oi no direct que eu te respondo por lá",
-      "{usuario} chama no direct que te explico rapidinho"
+      "{usuario} o material tá no link da minha bio! É só tocar no meu nome aqui em cima e, no perfil, clicar no link que aparece logo embaixo da descrição",
+      "opa {usuario}! Deixei o link na bio: abre meu perfil e toca no link embaixo da descrição que o PDF abre na hora",
+      "{usuario} tá na bio! Toca no meu nome, abre o perfil e clica no link embaixo da descrição"
     ],
     "us": [
-      "{usuario} sending you a message in a sec",
-      "hey {usuario}, drop me a quick hi in the DMs and I'll reply there",
-      "{usuario} on it, check your DMs"
+      "{usuario} the guide is in my bio! Just tap my name up here, then tap the link right below the description on my profile",
+      "hey {usuario}! The link is in my bio: open my profile and tap the link under the description, the PDF opens right away",
+      "{usuario} it's in my bio! Tap my name, open the profile and hit the link below the description"
     ],
     "pt": [
-      "{usuario} já te mando mensagem",
-      "olá {usuario}, manda-me um olá por mensagem que respondo por lá",
-      "{usuario} vou falar contigo por mensagem"
+      "{usuario} o material está no link da minha bio! É só tocar no meu nome aqui em cima e, no perfil, carregar no link que aparece logo abaixo da descrição",
+      "olá {usuario}! Deixei o link na bio: abra o meu perfil e toque no link por baixo da descrição que o PDF abre logo",
+      "{usuario} está na bio! Toque no meu nome, abra o perfil e carregue no link abaixo da descrição"
     ]
   },
   "resposta_publica_dm": {
     "br": [
-      "{usuario} te mandei no direct",
-      "{usuario} olha teu direct"
+      "{usuario} te mandei no direct! Se não aparecer, olha em \"pedidos de mensagem\". O link também tá na minha bio",
+      "{usuario} já tá no teu direct! Se não achar, confere em \"pedidos de mensagem\" ou pega no link da bio"
     ],
     "us": [
-      "{usuario} just messaged you",
-      "{usuario} check your DMs"
+      "{usuario} just sent it to your DMs! If you don't see it, check \"message requests\". The link is also in my bio",
+      "{usuario} it's in your DMs! Can't find it? Look in \"message requests\" or grab it from the link in my bio"
     ],
     "pt": [
-      "{usuario} mandei-te mensagem",
-      "{usuario} vê as tuas mensagens"
+      "{usuario} enviei-lhe por mensagem! Se não aparecer, veja em \"pedidos de mensagem\". O link também está na minha bio",
+      "{usuario} já está nas suas mensagens! Se não encontrar, veja em \"pedidos de mensagem\" ou use o link da bio"
     ]
   },
   "dm": {
     "br": [
-      "Oi! Aqui é o Luis, vi seu comentário. Eu edito vídeos de quem grava falando pra câmera. Se quiser, me manda um vídeo seu que eu edito de graça, só pra você ver como fica. Sem compromisso nenhum.",
-      "Oi, Luis aqui! Vi que você comentou. Topa me mandar um vídeo seu pra eu editar de graça? Aí você vê se gosta do estilo. Se não gostar, tudo certo."
+      "Oi! Aqui é o Luis 😊 Tá aqui o material dos 10 ganchos: {link}\nÉ só tocar no link que o PDF abre. Depois me conta qual gancho você vai testar primeiro!",
+      "Oi, Luis aqui! Como prometido, os 10 ganchos: {link}\nToca no link pra abrir o PDF. Se gravar com algum deles, me manda que eu quero ver!"
     ],
     "us": [
-      "Hi, Luis here! Saw your comment. I edit videos for people who talk to the camera. If you'd like, send me one of yours and I'll edit it for free so you can see how it turns out. No strings attached.",
-      "Hi! This is Luis. Saw you commented. Would you like to send me one of your videos? I'll edit it for free, and if it's not your thing, no worries at all."
+      "Hi! Luis here 😊 Here's the 10 hooks guide: {link}\nJust tap the link and the PDF opens. Let me know which hook you'll try first!",
+      "Hi, this is Luis! As promised, the 10 hooks: {link}\nTap the link to open the PDF. If you film one with them, send it my way, I'd like to see it!"
     ],
     "pt": [
-      "Olá! Aqui é o Luis, vi o seu comentário. Edito vídeos de quem grava a falar para a câmara. Se quiser, envie-me um vídeo seu que eu edito de graça, só para ver como fica. Sem compromisso.",
-      "Olá, Luis aqui! Vi que comentou. Quer enviar-me um vídeo seu para eu editar de graça? Se não gostar, está tudo bem."
+      "Olá! Aqui é o Luis 😊 Aqui está o material dos 10 ganchos: {link}\nÉ só tocar no link que o PDF abre. Depois diga-me qual gancho vai testar primeiro!",
+      "Olá, Luis aqui! Como prometido, os 10 ganchos: {link}\nToque no link para abrir o PDF. Se gravar com algum deles, mande-me que eu quero ver!"
     ]
   },
   "modo_por_perfil": {
-    "br": "publico",
+    "br": "dm",
     "us": "dm",
-    "pt": "publico"
+    "pt": "dm"
   }
 }

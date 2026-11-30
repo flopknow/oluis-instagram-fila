@@ -31,10 +31,10 @@ BRASILIA = timezone(timedelta(hours=-3))
 
 
 
-def escolher(opcoes, comentario: dict) -> str:
+def escolher(opcoes, comentario: dict, link: str = "") -> str:
     """Sorteia uma das variações (texto igual em todo comentário tem cara de robô)."""
     txt = random.choice(opcoes) if isinstance(opcoes, list) else opcoes
-    return txt.replace("{usuario}", "@" + (comentario.get("username") or "")).strip()
+    return txt.replace("{usuario}", "@" + (comentario.get("username") or "")).replace("{link}", link).strip()
 
 def norm(t: str) -> str:
     t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().upper()
@@ -88,19 +88,22 @@ def main() -> int:
                     continue
                 reg = {"perfil": perfil, "usuario": cm.get("username"), "comentario": cm.get("text"),
                        "post": m.get("permalink"), "quando": datetime.now(BRASILIA).strftime("%d/%m/%Y %H:%M"), "acao": "registrado"}
-                if modo in ("dm", "publico"):
+                link = cfg.get("link", {}).get(perfil, "")
+                if modo in ("dm", "publico") and not link:
+                    reg["acao"] = "registrado (sem link do material ainda)"
+                elif modo in ("dm", "publico"):
                     enviado_dm = False
                     if modo == "dm":
                         try:
                             g("POST", f"{c['ig_id']}/messages", token,
                               recipient=json.dumps({"comment_id": cm["id"]}),
-                              message=json.dumps({"text": escolher(cfg["dm"][perfil], cm)}))
+                              message=json.dumps({"text": escolher(cfg["dm"][perfil], cm, link)}))
                             enviado_dm = True
                             reg["acao"] = "DM enviada"
                         except Exception as e:
                             reg["erro_dm"] = str(e)[:300]
                     try:
-                        txt = escolher(cfg["resposta_publica_dm" if enviado_dm else "resposta_publica"][perfil], cm)
+                        txt = escolher(cfg["resposta_publica_dm" if enviado_dm else "resposta_publica"][perfil], cm, link)
                         g("POST", f"{cm['id']}/replies", token, message=txt)
                         reg["acao"] = reg["acao"] + " + resposta pública" if enviado_dm else "resposta pública"
                     except Exception as e:
