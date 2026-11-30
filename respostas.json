@@ -1,6 +1,11 @@
 {
   "modo": "teste",
-  "palavras": ["QUERO", "EDITAR", "WANT", "EDIT"],
+  "palavras": [
+    "QUERO",
+    "EDITAR",
+    "WANT",
+    "EDIT"
+  ],
   "dias": 7,
   "resposta_publica": {
     "br": "Oi! Me chama na DM que eu te explico como funciona 📩",
@@ -16,5 +21,10 @@
     "br": "Oi! Vi seu comentário 😊 Eu edito vídeos talking head pra quem grava conteúdo: você grava e eu te devolvo pronto pra postar. Quer que eu edite um vídeo seu de graça pra você ver como fica?",
     "us": "Hi! Saw your comment 😊 I edit talking head videos for creators: you film, I send it back ready to post. Want me to edit one of your videos for free so you can see how it looks?",
     "pt": "Olá! Vi o teu comentário 😊 Edito vídeos talking head para quem cria conteúdo: tu gravas e eu devolvo pronto a publicar. Queres que edite um vídeo teu de graça para veres como fica?"
+  },
+  "modo_por_perfil": {
+    "br": "publico",
+    "us": "dm",
+    "pt": "publico"
   }
 }

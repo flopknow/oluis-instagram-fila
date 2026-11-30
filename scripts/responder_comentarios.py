@@ -55,9 +55,9 @@ def main() -> int:
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {"tratados": {}}
     palavras = [norm(p) for p in cfg["palavras"]]
     limite = datetime.now(timezone.utc) - timedelta(days=cfg.get("dias", 7))
-    modo = cfg.get("modo", "teste")
     novos, erros = [], 0
     for perfil, c in contas.items():
+        modo = cfg.get("modo_por_perfil", {}).get(perfil, cfg.get("modo", "teste"))
         try:
             midias = g("GET", f"{c['ig_id']}/media", token, fields="id,timestamp,permalink", limit=15).get("data", [])
         except Exception as e:
@@ -109,7 +109,7 @@ def main() -> int:
         for r in novos:
             linhas += f"| {r['quando']} | {r['perfil'].upper()} | @{r['usuario']} | {r['comentario']} | {r['acao']} | {r['post']} |\n"
         LEADS.write_text(linhas, encoding="utf-8")
-    print(f"modo={modo} novos={len(novos)} erros={erros}")
+    print(f"modos={cfg.get('modo_por_perfil', cfg.get('modo'))} novos={len(novos)} erros={erros}")
     return 1 if erros else 0
 
 
