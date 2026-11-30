@@ -66,14 +66,14 @@ def esperar_pronto(container: str, token: str, limite_s: int = 300) -> None:
 
 def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
     perfil = post["perfil"]
-    token = os.getenv(f"IG_TOKEN_{perfil.upper()}")
-    if not token:
-        raise ErroIG(f"Secret IG_TOKEN_{perfil.upper()} não configurado")
     rel = pasta.relative_to(RAIZ).as_posix()
     urls = [f"{raw_base}/{urllib.parse.quote(rel)}/{urllib.parse.quote(img)}" for img in post["imagens"]]
     if SIMULAR:
         print(f"[SIMULAR] {perfil}: {len(urls)} imagens, ex.: {urls[0]}")
         return {"simulado": True, "urls": urls}
+    token = os.getenv(f"IG_TOKEN_{perfil.upper()}")
+    if not token:
+        raise ErroIG(f"Secret IG_TOKEN_{perfil.upper()} não configurado")
     usuario = chamar("GET", "me", token, fields="user_id,username")
     ig_id = usuario["user_id"]
     print(f"publicando em @{usuario.get('username')} ({len(urls)} imagens)")
