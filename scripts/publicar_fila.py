@@ -1,6 +1,6 @@
 """Robô de publicação: roda no GitHub Actions a cada 15 minutos.
 
-Para cada pasta em fila/ cujo horário já chegou:
+Para cada pasta em fila/ cujo horário já chegou (carrossel: imagens; Reel: campo "video"):
   1. cria um item de carrossel por imagem (image_url público do próprio repositório)
   2. cria o container do carrossel com a legenda
   3. espera o Instagram processar e publica
@@ -67,11 +67,28 @@ def esperar_pronto(container: str, token: str, base: str, limite_s: int = 300) -
     raise ErroIG(f"container {container} não ficou pronto em {limite_s}s")
 
 
+def enviar_video_direto(ig_id: str, token: str, base: str, arquivo: Path, params: dict) -> str:
+    """Upload "resumable" da API do Instagram: cria o container e manda o arquivo para rupload.facebook.com."""
+    cont = chamar("POST", f"{ig_id}/media", token, base, upload_type="resumable", **params)
+    cid = cont["id"]
+    destino = cont.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{cid}"
+    dados = arquivo.read_bytes()
+    r = requests.post(destino, data=dados, timeout=600, headers={
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(dados))})
+    if r.status_code >= 400:
+        raise ErroIG(f"upload do vídeo HTTP {r.status_code}: {r.text[:300]}")
+    return cid
+
+
 def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
     perfil = post["perfil"]
     rel = pasta.relative_to(RAIZ).as_posix()
-    urls = [f"{raw_base}/{urllib.parse.quote(rel)}/{urllib.parse.quote(img)}" for img in post["imagens"]]
+    urls = [f"{raw_base}/{urllib.parse.quote(rel)}/{urllib.parse.quote(img)}" for img in post.get("imagens", [])]
     if SIMULAR:
+        if post.get("video"):
+            u = f"{raw_base}/{urllib.parse.quote(rel)}/{urllib.parse.quote(post['video'])}"
+            print(f"[SIMULAR] {perfil}: Reel {u}")
+            return {"simulado": True, "video": u}
         print(f"[SIMULAR] {perfil}: {len(urls)} imagens, ex.: {urls[0]}")
         return {"simulado": True, "urls": urls}
     sistema = os.getenv("IG_SYSTEM_TOKEN")
@@ -85,6 +102,21 @@ def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
             raise ErroIG(f"Nenhum token: configure IG_SYSTEM_TOKEN (ou IG_TOKEN_{perfil.upper()})")
         usuario = chamar("GET", "me", token, base, fields="user_id,username")
         ig_id, nome = usuario["user_id"], usuario.get("username")
+    if post.get("video"):
+        url_video = f"{raw_base}/{urllib.parse.quote(rel)}/{urllib.parse.quote(post['video'])}"
+        print(f"publicando Reel em @{nome}")
+        params = dict(media_type="REELS", caption=post["legenda"], share_to_feed="true")
+        if post.get("capa_ms") is not None:
+            params["thumb_offset"] = str(post["capa_ms"])
+        try:
+            # 1º jeito: envia os bytes do vídeo direto para a Meta (não depende do link do GitHub)
+            reel = enviar_video_direto(ig_id, token, base, pasta / post["video"], params)
+        except ErroIG as e:
+            print(f"envio direto falhou ({e}); tentando pelo link público")
+            reel = chamar("POST", f"{ig_id}/media", token, base, video_url=url_video, **params)["id"]
+        esperar_pronto(reel, token, base, limite_s=900)
+        publicado = chamar("POST", f"{ig_id}/media_publish", token, base, creation_id=reel)
+        return {"media_id": publicado.get("id"), "username": nome, "tipo": "reel"}
     print(f"publicando em @{nome} ({len(urls)} imagens)")
     filhos = []
     for u in urls:
