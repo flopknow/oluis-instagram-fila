@@ -3,7 +3,13 @@ name: Publicar Instagram
 on:
   schedule:
     - cron: "*/15 * * * *"   # a cada 15 minutos (o GitHub pode atrasar alguns minutos)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "publicar = publica o que venceu; verificar = só confere o token"
+        default: publicar
+        type: choice
+        options: [publicar, verificar]
 
 permissions:
   contents: write
@@ -21,16 +27,24 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: Verificar token e contas
+        if: github.event.inputs.modo == 'verificar'
+        env:
+          IG_SYSTEM_TOKEN: ${{ secrets.IG_SYSTEM_TOKEN }}
+        run: python scripts/publicar_fila.py --verificar
       - name: Publicar posts com horário vencido
+        if: github.event.inputs.modo != 'verificar'
         id: publicar
         continue-on-error: true
         env:
+          IG_SYSTEM_TOKEN: ${{ secrets.IG_SYSTEM_TOKEN }}
           IG_TOKEN_BR: ${{ secrets.IG_TOKEN_BR }}
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
           IG_TOKEN_PT: ${{ secrets.IG_TOKEN_PT }}
           RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
         run: python scripts/publicar_fila.py
       - name: Salvar o que mudou na fila
+        if: github.event.inputs.modo != 'verificar'
         run: |
           git config user.name "robo-publicador"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

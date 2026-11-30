@@ -6,9 +6,11 @@ Para cada pasta em fila/ cujo horário já chegou:
   3. espera o Instagram processar e publica
   4. move a pasta para publicados/ e grava o resultado em resultado.json
 
-API oficial: Instagram API com login do Instagram (graph.instagram.com).
-Variáveis de ambiente (vêm dos Secrets do GitHub):
-  IG_TOKEN_BR, IG_TOKEN_US, IG_TOKEN_PT  -> token de longa duração de cada perfil
+API oficial do Instagram. Dois modos (o primeiro que estiver configurado):
+  A) Login unificado (apps novos): IG_SYSTEM_TOKEN = token do usuário do sistema (não expira),
+     com as 3 contas atribuídas. Usa graph.facebook.com e os IDs de contas.json.
+  B) Login do Instagram (apps antigos): IG_TOKEN_BR / IG_TOKEN_US / IG_TOKEN_PT, um por perfil.
+Outras variáveis:
   RAW_BASE                                -> https://raw.githubusercontent.com/<usuario>/<repo>/<branch>
   SIMULAR=1                               -> não chama o Instagram (teste)
 """
@@ -25,7 +27,8 @@ from pathlib import Path
 
 import requests
 
-GRAPH = "https://graph.instagram.com"
+GRAPH_IG = "https://graph.instagram.com"
+GRAPH_FB = "https://graph.facebook.com"
 RAIZ = Path(__file__).resolve().parent.parent
 FILA = RAIZ / "fila"
 PUBLICADOS = RAIZ / "publicados"
@@ -36,9 +39,9 @@ class ErroIG(RuntimeError):
     pass
 
 
-def chamar(metodo: str, caminho: str, token: str, **params) -> dict:
+def chamar(metodo: str, caminho: str, token: str, base: str = GRAPH_IG, **params) -> dict:
     params["access_token"] = token
-    r = requests.request(metodo, f"{GRAPH}/{caminho}", params=params if metodo == "GET" else None,
+    r = requests.request(metodo, f"{base}/{caminho}", params=params if metodo == "GET" else None,
                          data=params if metodo != "GET" else None, timeout=60)
     try:
         dados = r.json()
@@ -52,10 +55,10 @@ def chamar(metodo: str, caminho: str, token: str, **params) -> dict:
     return dados
 
 
-def esperar_pronto(container: str, token: str, limite_s: int = 300) -> None:
+def esperar_pronto(container: str, token: str, base: str, limite_s: int = 300) -> None:
     inicio = time.time()
     while time.time() - inicio < limite_s:
-        status = chamar("GET", container, token, fields="status_code").get("status_code")
+        status = chamar("GET", container, token, base, fields="status_code").get("status_code")
         if status == "FINISHED":
             return
         if status in ("ERROR", "EXPIRED"):
@@ -71,25 +74,51 @@ def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
     if SIMULAR:
         print(f"[SIMULAR] {perfil}: {len(urls)} imagens, ex.: {urls[0]}")
         return {"simulado": True, "urls": urls}
-    token = os.getenv(f"IG_TOKEN_{perfil.upper()}")
-    if not token:
-        raise ErroIG(f"Secret IG_TOKEN_{perfil.upper()} não configurado")
-    usuario = chamar("GET", "me", token, fields="user_id,username")
-    ig_id = usuario["user_id"]
-    print(f"publicando em @{usuario.get('username')} ({len(urls)} imagens)")
+    sistema = os.getenv("IG_SYSTEM_TOKEN")
+    if sistema:
+        token, base = sistema, GRAPH_FB
+        contas = json.loads((RAIZ / "contas.json").read_text(encoding="utf-8"))
+        ig_id, nome = contas[perfil]["ig_id"], contas[perfil]["username"]
+    else:
+        token, base = os.getenv(f"IG_TOKEN_{perfil.upper()}"), GRAPH_IG
+        if not token:
+            raise ErroIG(f"Nenhum token: configure IG_SYSTEM_TOKEN (ou IG_TOKEN_{perfil.upper()})")
+        usuario = chamar("GET", "me", token, base, fields="user_id,username")
+        ig_id, nome = usuario["user_id"], usuario.get("username")
+    print(f"publicando em @{nome} ({len(urls)} imagens)")
     filhos = []
     for u in urls:
-        filhos.append(chamar("POST", f"{ig_id}/media", token, image_url=u, is_carousel_item="true")["id"])
+        filhos.append(chamar("POST", f"{ig_id}/media", token, base, image_url=u, is_carousel_item="true")["id"])
     for f in filhos:
-        esperar_pronto(f, token)
-    carrossel = chamar("POST", f"{ig_id}/media", token, media_type="CAROUSEL",
+        esperar_pronto(f, token, base)
+    carrossel = chamar("POST", f"{ig_id}/media", token, base, media_type="CAROUSEL",
                        children=",".join(filhos), caption=post["legenda"])["id"]
-    esperar_pronto(carrossel, token)
-    publicado = chamar("POST", f"{ig_id}/media_publish", token, creation_id=carrossel)
-    return {"media_id": publicado.get("id"), "username": usuario.get("username")}
+    esperar_pronto(carrossel, token, base)
+    publicado = chamar("POST", f"{ig_id}/media_publish", token, base, creation_id=carrossel)
+    return {"media_id": publicado.get("id"), "username": nome}
+
+
+def verificar() -> int:
+    """Confere se o token enxerga as 3 contas (não publica nada)."""
+    token = os.getenv("IG_SYSTEM_TOKEN")
+    if not token:
+        print("IG_SYSTEM_TOKEN não configurado")
+        return 1
+    contas = json.loads((RAIZ / "contas.json").read_text(encoding="utf-8"))
+    falhas = 0
+    for perfil, c in contas.items():
+        try:
+            d = chamar("GET", c["ig_id"], token, GRAPH_FB, fields="username")
+            print(f"{perfil.upper()}: OK, token enxerga @{d.get('username')}")
+        except ErroIG as e:
+            falhas += 1
+            print(f"{perfil.upper()}: ERRO {e}")
+    return 1 if falhas else 0
 
 
 def main() -> int:
+    if "--verificar" in sys.argv:
+        return verificar()
     raw_base = os.getenv("RAW_BASE", "").rstrip("/")
     if not raw_base:
         print("RAW_BASE não definido")

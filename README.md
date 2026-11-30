@@ -5,7 +5,7 @@ Robô grátis que publica carrosséis aprovados nos perfis @oluis.editor, @luiss
 - `fila/` — posts aprovados esperando o horário (uma pasta por post: `post.json` + `slide-XX.jpg`).
 - `publicados/` — posts já publicados (com `resultado.json`).
 - `.github/workflows/publicar.yml` — roda a cada 15 minutos e publica o que venceu.
-- `.github/workflows/renovar-tokens.yml` — renova os tokens toda segunda.
+- `contas.json` — IDs dos 3 perfis. O token (usuário do sistema da Meta) fica no Secret `IG_SYSTEM_TOKEN` e não expira.
 
 Posts entram na fila **só** pelo script local `agendar_fila.py`, depois da aprovação do Luis.
 
