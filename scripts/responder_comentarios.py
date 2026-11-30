@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import sys
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -28,6 +29,12 @@ ESTADO = RAIZ / "estado_comentarios.json"
 LEADS = RAIZ / "leads_comentarios.md"
 BRASILIA = timezone(timedelta(hours=-3))
 
+
+
+def escolher(opcoes, comentario: dict) -> str:
+    """Sorteia uma das variações (texto igual em todo comentário tem cara de robô)."""
+    txt = random.choice(opcoes) if isinstance(opcoes, list) else opcoes
+    return txt.replace("{usuario}", "@" + (comentario.get("username") or "")).strip()
 
 def norm(t: str) -> str:
     t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().upper()
@@ -87,15 +94,15 @@ def main() -> int:
                         try:
                             g("POST", f"{c['ig_id']}/messages", token,
                               recipient=json.dumps({"comment_id": cm["id"]}),
-                              message=json.dumps({"text": cfg["dm"][perfil]}))
+                              message=json.dumps({"text": escolher(cfg["dm"][perfil], cm)}))
                             enviado_dm = True
                             reg["acao"] = "DM enviada"
                         except Exception as e:
                             reg["erro_dm"] = str(e)[:300]
                     try:
-                        txt = cfg["resposta_publica_dm" if enviado_dm else "resposta_publica"][perfil]
+                        txt = escolher(cfg["resposta_publica_dm" if enviado_dm else "resposta_publica"][perfil], cm)
                         g("POST", f"{cm['id']}/replies", token, message=txt)
-                        reg["acao"] += " + resposta pública" if enviado_dm else "resposta pública"
+                        reg["acao"] = reg["acao"] + " + resposta pública" if enviado_dm else "resposta pública"
                     except Exception as e:
                         reg["erro_publica"] = str(e)[:300]
                         erros += 1

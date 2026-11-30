@@ -8,19 +8,49 @@
   ],
   "dias": 7,
   "resposta_publica": {
-    "br": "Oi! Me chama na DM que eu te explico como funciona 📩",
-    "us": "Hi! Send me a DM and I'll walk you through it 📩",
-    "pt": "Olá! Manda-me mensagem que eu explico como funciona 📩"
+    "br": [
+      "{usuario} te chamo no direct, me dá um minutinho",
+      "opa {usuario}, me manda um oi no direct que eu te respondo por lá",
+      "{usuario} chama no direct que te explico rapidinho"
+    ],
+    "us": [
+      "{usuario} sending you a message in a sec",
+      "hey {usuario}, drop me a quick hi in the DMs and I'll reply there",
+      "{usuario} on it, check your DMs"
+    ],
+    "pt": [
+      "{usuario} já te mando mensagem",
+      "olá {usuario}, manda-me um olá por mensagem que respondo por lá",
+      "{usuario} vou falar contigo por mensagem"
+    ]
   },
   "resposta_publica_dm": {
-    "br": "Te chamei na DM! 📩",
-    "us": "Just sent you a DM! 📩",
-    "pt": "Enviei-te mensagem! 📩"
+    "br": [
+      "{usuario} te mandei no direct",
+      "{usuario} olha teu direct"
+    ],
+    "us": [
+      "{usuario} just messaged you",
+      "{usuario} check your DMs"
+    ],
+    "pt": [
+      "{usuario} mandei-te mensagem",
+      "{usuario} vê as tuas mensagens"
+    ]
   },
   "dm": {
-    "br": "Oi! Vi seu comentário 😊 Eu edito vídeos talking head pra quem grava conteúdo: você grava e eu te devolvo pronto pra postar. Quer que eu edite um vídeo seu de graça pra você ver como fica?",
-    "us": "Hi! Saw your comment 😊 I edit talking head videos for creators: you film, I send it back ready to post. Want me to edit one of your videos for free so you can see how it looks?",
-    "pt": "Olá! Vi o teu comentário 😊 Edito vídeos talking head para quem cria conteúdo: tu gravas e eu devolvo pronto a publicar. Queres que edite um vídeo teu de graça para veres como fica?"
+    "br": [
+      "Oi! Aqui é o Luis, vi seu comentário. Eu edito vídeos de quem grava falando pra câmera. Se quiser, me manda um vídeo seu que eu edito de graça, só pra você ver como fica. Sem compromisso nenhum.",
+      "Oi, Luis aqui! Vi que você comentou. Topa me mandar um vídeo seu pra eu editar de graça? Aí você vê se gosta do estilo. Se não gostar, tudo certo."
+    ],
+    "us": [
+      "Hi, Luis here! Saw your comment. I edit videos for people who talk to the camera. If you'd like, send me one of yours and I'll edit it for free so you can see how it turns out. No strings attached.",
+      "Hi! This is Luis. Saw you commented. Would you like to send me one of your videos? I'll edit it for free, and if it's not your thing, no worries at all."
+    ],
+    "pt": [
+      "Olá! Aqui é o Luis, vi o seu comentário. Edito vídeos de quem grava a falar para a câmara. Se quiser, envie-me um vídeo seu que eu edito de graça, só para ver como fica. Sem compromisso.",
+      "Olá, Luis aqui! Vi que comentou. Quer enviar-me um vídeo seu para eu editar de graça? Se não gostar, está tudo bem."
+    ]
   },
   "modo_por_perfil": {
     "br": "publico",
