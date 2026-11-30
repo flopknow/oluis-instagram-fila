@@ -1,0 +1,44 @@
+name: Publicar Instagram
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # a cada 15 minutos (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publicar posts com horário vencido
+        id: publicar
+        continue-on-error: true
+        env:
+          IG_TOKEN_BR: ${{ secrets.IG_TOKEN_BR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+          IG_TOKEN_PT: ${{ secrets.IG_TOKEN_PT }}
+          RAW_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+        run: python scripts/publicar_fila.py
+      - name: Salvar o que mudou na fila
+        run: |
+          git config user.name "robo-publicador"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fila publicados
+          if ! git diff --cached --quiet; then
+            git commit -m "Robô: atualiza fila"
+            git push
+          fi
+      - name: Marcar falha
+        if: steps.publicar.outcome == 'failure'
+        run: exit 1
