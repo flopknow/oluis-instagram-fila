@@ -1,0 +1,18 @@
+{
+  "perfil": "pt",
+  "tipo": "story",
+  "quando_utc": "2027-01-01T12:00:00Z",
+  "musica": {
+    "id": "440",
+    "nome": "Infinity",
+    "artista": "Arulo",
+    "inicio": 38.0
+  },
+  "quando_brasilia": "01/01/2027 09:00",
+  "legenda": "",
+  "imagens": [
+    "story.jpg"
+  ],
+  "origem": "C:\\Users\\User\\Documents\\Obsidian Vault\\Setores\\Marketing\\Stories\\01-01-2027 Ano Novo - Conteúdo novo (PT)",
+  "aprovado_em": "01/12/2026 17:53"
+}
