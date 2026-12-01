@@ -89,7 +89,7 @@ def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
             u = f"{raw_base}/{urllib.parse.quote(rel)}/{urllib.parse.quote(post['video'])}"
             print(f"[SIMULAR] {perfil}: Reel {u}")
             return {"simulado": True, "video": u}
-        print(f"[SIMULAR] {perfil}: {len(urls)} imagens, ex.: {urls[0]}")
+        print(f"[SIMULAR] {perfil}: {'Story' if post.get('tipo') == 'story' else str(len(urls)) + ' imagens'}, ex.: {urls[0]}")
         return {"simulado": True, "urls": urls}
     sistema = os.getenv("IG_SYSTEM_TOKEN")
     if sistema:
@@ -117,6 +117,13 @@ def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
         esperar_pronto(reel, token, base, limite_s=900)
         publicado = chamar("POST", f"{ig_id}/media_publish", token, base, creation_id=reel)
         return {"media_id": publicado.get("id"), "username": nome, "tipo": "reel"}
+    if post.get("tipo") == "story":
+        # Story de imagem pela API oficial (sem música e sem sticker: isso só no app)
+        print(f"publicando Story em @{nome}")
+        cont = chamar("POST", f"{ig_id}/media", token, base, media_type="STORIES", image_url=urls[0])["id"]
+        esperar_pronto(cont, token, base)
+        publicado = chamar("POST", f"{ig_id}/media_publish", token, base, creation_id=cont)
+        return {"media_id": publicado.get("id"), "username": nome, "tipo": "story"}
     print(f"publicando em @{nome} ({len(urls)} imagens)")
     filhos = []
     for u in urls:
