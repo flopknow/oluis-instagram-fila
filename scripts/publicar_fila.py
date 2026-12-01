@@ -27,6 +27,8 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 GRAPH_IG = "https://graph.instagram.com"
 GRAPH_FB = "https://graph.facebook.com"
 RAIZ = Path(__file__).resolve().parent.parent
@@ -118,6 +120,21 @@ def publicar(post: dict, pasta: Path, raw_base: str) -> dict:
         publicado = chamar("POST", f"{ig_id}/media_publish", token, base, creation_id=reel)
         return {"media_id": publicado.get("id"), "username": nome, "tipo": "reel"}
     if post.get("tipo") == "story":
+        musica = post.get("musica") or {}
+        if musica.get("id"):
+            # Story em vídeo: arte + zoom leve + música livre (Mixkit), montado aqui na hora (story_video.py)
+            try:
+                import tempfile
+                from story_video import montar_com_id
+                with tempfile.TemporaryDirectory() as tmp:
+                    mp4 = montar_com_id(pasta / post["imagens"][0], Path(tmp) / "story.mp4", musica["id"], musica.get("inicio"))
+                    print(f"publicando Story em vídeo em @{nome} (música {musica.get('nome', musica['id'])})")
+                    cont = enviar_video_direto(ig_id, token, base, mp4, dict(media_type="STORIES"))
+                    esperar_pronto(cont, token, base, limite_s=600)
+                publicado = chamar("POST", f"{ig_id}/media_publish", token, base, creation_id=cont)
+                return {"media_id": publicado.get("id"), "username": nome, "tipo": "story", "musica": musica}
+            except Exception as e:  # sem música não é motivo para perder o Story: publica a imagem
+                print(f"vídeo com música falhou ({e}); publicando a imagem sem música")
         # Story de imagem pela API oficial (sem música e sem sticker: isso só no app)
         print(f"publicando Story em @{nome}")
         cont = chamar("POST", f"{ig_id}/media", token, base, media_type="STORIES", image_url=urls[0])["id"]
