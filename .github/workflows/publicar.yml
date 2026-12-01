@@ -2,7 +2,7 @@ name: Publicar Instagram
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # a cada 15 min em minutos quebrados (evita a fila de :00/:15/:30 do GitHub)
+    - cron: "8,23,38,53 * * * *"   # a cada 15 min em minutos quebrados (evita a fila de :00/:15/:30 do GitHub)
   workflow_dispatch:
     inputs:
       modo:
