@@ -59,8 +59,9 @@
     ]
   },
   "modo_por_perfil": {
-    "br": "dm",
+    "br": "teste",
     "us": "dm",
     "pt": "dm"
-  }
+  },
+  "_obs": "BR: resposta na hora pelo Meta Business Suite (automacao 'PDF 10 ganchos (BR)', desde 30/11/2026). Aqui o BR so registra leads."
 }
