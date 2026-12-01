@@ -1,6 +1,6 @@
 """Story em vídeo com música livre de direitos (O Luis Editor).
 
-Transforma a arte do Story (PNG/JPG 1080x1920) num vídeo curto com um zoom leve e música da Mixkit
+Transforma a arte do Story (PNG/JPG 1080x1920) num vídeo curto, com a imagem PARADA e música da Mixkit
 (Mixkit Stock Music Free License: uso comercial em redes sociais, sem crédito). A música NÃO é guardada
 no repositório público: o robô baixa da Mixkit na hora de publicar.
 
@@ -66,17 +66,17 @@ def melhor_inicio(mp3: Path, duracao: int = DURACAO) -> float:
 
 
 def montar(imagem: Path, mp3: Path, saida: Path, inicio: float = 0.0, duracao: int = DURACAO) -> Path:
-    """Vídeo 1080x1920, 30 fps, zoom leve (até 4%), música com fade e volume normalizado."""
-    quadros = duracao * 30
+    """Vídeo 1080x1920, 30 fps, IMAGEM PARADA (sem zoom nem movimento: o zoom fazia o texto tremer,
+    pedido do Luis em 01/12/2026), música com fade e volume normalizado."""
     filtro = (
-        f"[0:v]scale=2160:3840,zoompan=z='min(zoom+0.00009,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-        f":d={quadros}:s=1080x1920:fps=30,format=yuv420p[v];"
+        "[0:v]scale=1080:1920:flags=lanczos,fps=30,format=yuv420p[v];"
         f"[1:a]atrim=start={inicio}:duration={duracao},asetpts=PTS-STARTPTS,"
         f"afade=t=in:d=0.6,afade=t=out:st={duracao - 1.5}:d=1.5,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]"
     )
-    subprocess.run([ffmpeg(), "-v", "error", "-y", "-loop", "1", "-i", str(imagem), "-i", str(mp3),
+    subprocess.run([ffmpeg(), "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-i", str(imagem), "-i", str(mp3),
                     "-filter_complex", filtro, "-map", "[v]", "-map", "[a]", "-t", str(duracao),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-profile:v", "high",
+                    "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "18", "-profile:v", "high",
+                    "-g", "9999", "-x264-params", "keyint=9999:min-keyint=9999:scenecut=0",  # 1 quadro-chave: nada "pula"
                     "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart", str(saida)],
                    check=True, capture_output=True, timeout=300)
     return saida
