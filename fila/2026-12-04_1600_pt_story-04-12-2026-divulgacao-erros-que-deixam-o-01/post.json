@@ -1,0 +1,18 @@
+{
+  "perfil": "pt",
+  "tipo": "story",
+  "quando_utc": "2026-12-04T16:00:00Z",
+  "musica": {
+    "id": "33",
+    "nome": "Motivating Mornings",
+    "artista": "Ahjay Stelino",
+    "inicio": 40.0
+  },
+  "quando_brasilia": "04/12/2026 13:00",
+  "legenda": "",
+  "imagens": [
+    "story.jpg"
+  ],
+  "origem": "C:\\Users\\User\\Documents\\Obsidian Vault\\Setores\\Marketing\\Stories\\04-12-2026 Divulgação Erros que deixam o vídeo amador (PT)",
+  "aprovado_em": "01/12/2026 04:33"
+}
