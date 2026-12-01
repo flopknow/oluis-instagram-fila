@@ -1,0 +1,18 @@
+{
+  "perfil": "br",
+  "tipo": "story",
+  "quando_utc": "2026-12-21T15:00:00Z",
+  "musica": {
+    "id": "1167",
+    "nome": "Close Up",
+    "artista": "Michael Ramir C.",
+    "inicio": 76.0
+  },
+  "quando_brasilia": "21/12/2026 12:00",
+  "legenda": "",
+  "imagens": [
+    "story.jpg"
+  ],
+  "origem": "C:\\Users\\User\\Documents\\Obsidian Vault\\Setores\\Marketing\\Stories\\21-12-2026 Divulgação Mitos sobre edição",
+  "aprovado_em": "01/12/2026 04:33"
+}
