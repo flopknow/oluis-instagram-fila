@@ -46,16 +46,16 @@
   },
   "dm": {
     "br": [
-      "Oi! Aqui é o Luis 😊 Tá aqui o material dos 10 ganchos: {link}\nÉ só tocar no link que o PDF abre. Depois me conta qual gancho você vai testar primeiro!",
-      "Oi, Luis aqui! Como prometido, os 10 ganchos: {link}\nToca no link pra abrir o PDF. Se gravar com algum deles, me manda que eu quero ver!"
+      "Oi! Aqui é o Luis 😊\n\nTá aqui o material dos 10 ganchos 👇\n{link}\n\nÉ só tocar no link que o PDF abre.\n\nDepois me conta qual gancho você vai testar primeiro!",
+      "Oi, Luis aqui! 👋\n\nComo prometido, os 10 ganchos 👇\n{link}\n\nToca no link pra abrir o PDF.\n\nSe gravar com algum deles, me manda que eu quero ver!"
     ],
     "us": [
-      "Hi! Luis here 😊 Here's the 10 hooks guide: {link}\nJust tap the link and the PDF opens. Let me know which hook you'll try first!",
-      "Hi, this is Luis! As promised, the 10 hooks: {link}\nTap the link to open the PDF. If you film one with them, send it my way, I'd like to see it!"
+      "Hi! Luis here 😊\n\nHere's the 10 hooks guide 👇\n{link}\n\nJust tap the link and the PDF opens.\n\nLet me know which hook you'll try first!",
+      "Hi, this is Luis! 👋\n\nAs promised, the 10 hooks 👇\n{link}\n\nTap the link to open the PDF.\n\nIf you film something with one of them, send it my way, I'd love to see it!"
     ],
     "pt": [
-      "Olá! Aqui é o Luis 😊 Aqui está o material dos 10 ganchos: {link}\nÉ só tocar no link que o PDF abre. Depois diga-me qual gancho vai testar primeiro!",
-      "Olá, Luis aqui! Como prometido, os 10 ganchos: {link}\nToque no link para abrir o PDF. Se gravar com algum deles, mande-me que eu quero ver!"
+      "Olá! Aqui é o Luis 😊\n\nAqui está o material dos 10 ganchos 👇\n{link}\n\nÉ só tocar no link e o PDF abre.\n\nDepois diga-me qual gancho vai testar primeiro!",
+      "Olá, Luis aqui! 👋\n\nComo prometido, os 10 ganchos 👇\n{link}\n\nToque no link para abrir o PDF.\n\nSe gravar com algum deles, envie-me que eu quero ver!"
     ]
   },
   "modo_por_perfil": {
