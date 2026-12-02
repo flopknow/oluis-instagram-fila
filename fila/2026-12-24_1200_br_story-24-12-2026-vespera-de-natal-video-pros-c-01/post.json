@@ -1,0 +1,18 @@
+{
+  "perfil": "br",
+  "tipo": "story",
+  "quando_utc": "2026-12-24T12:00:00Z",
+  "musica": {
+    "id": "440",
+    "nome": "Infinity",
+    "artista": "Arulo",
+    "inicio": 38.0
+  },
+  "quando_brasilia": "24/12/2026 09:00",
+  "legenda": "",
+  "imagens": [
+    "story.jpg"
+  ],
+  "origem": "C:\\Users\\User\\Documents\\Obsidian Vault\\Setores\\Marketing\\Stories\\24-12-2026 Véspera de Natal - Vídeo pros clientes",
+  "aprovado_em": "01/12/2026 17:53"
+}

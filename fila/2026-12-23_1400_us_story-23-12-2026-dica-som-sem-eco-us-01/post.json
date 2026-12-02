@@ -1,0 +1,18 @@
+{
+  "perfil": "us",
+  "tipo": "story",
+  "quando_utc": "2026-12-23T14:00:00Z",
+  "musica": {
+    "id": "1167",
+    "nome": "Close Up",
+    "artista": "Michael Ramir C.",
+    "inicio": 76.0
+  },
+  "quando_brasilia": "23/12/2026 11:00",
+  "legenda": "",
+  "imagens": [
+    "story.jpg"
+  ],
+  "origem": "C:\\Users\\User\\Documents\\Obsidian Vault\\Setores\\Marketing\\Stories\\23-12-2026 Dica - Som sem eco (US)",
+  "aprovado_em": "01/12/2026 17:53"
+}

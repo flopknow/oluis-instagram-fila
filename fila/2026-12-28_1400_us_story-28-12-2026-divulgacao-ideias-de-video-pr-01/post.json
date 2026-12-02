@@ -1,0 +1,18 @@
+{
+  "perfil": "us",
+  "tipo": "story",
+  "quando_utc": "2026-12-28T14:00:00Z",
+  "musica": {
+    "id": "440",
+    "nome": "Infinity",
+    "artista": "Arulo",
+    "inicio": 38.0
+  },
+  "quando_brasilia": "28/12/2026 11:00",
+  "legenda": "",
+  "imagens": [
+    "story.jpg"
+  ],
+  "origem": "C:\\Users\\User\\Documents\\Obsidian Vault\\Setores\\Marketing\\Stories\\28-12-2026 Divulgação Ideias de vídeo pro Ano Novo (US)",
+  "aprovado_em": "01/12/2026 04:33"
+}
